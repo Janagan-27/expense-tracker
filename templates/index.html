@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        .total {
+            background: #dbeafe;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <form action="/add" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Expense name"
+            required
+        >
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+
+    <div class="total">
+        <h2>Total Expenses</h2>
+        <h2>₹{{ "%.2f"|format(total) }}</h2>
+    </div>
+
+    <h2>Expense History</h2>
+
+    {% if expenses %}
+
+        <ul>
+            {% for item in expenses %}
+
+                <li>
+                    <strong>{{ item.name }}</strong>
+                    - ₹{{ "%.2f"|format(item.amount) }}
+
+                    <form action="/delete/{{ loop.index0 }}"
+                          method="POST"
+                          style="display:inline;">
+
+                        <button class="delete" type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+                </li>
+
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No expenses added yet.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+1
